@@ -1,5 +1,7 @@
 # Show-o 1：Jittor 原生推理迁移与 PyTorch 对齐验证
 
+[2026-11-29 交付包与 L20 实测说明](releases/README.md)
+
 本项目复现原始 [Show-o](https://github.com/showlab/Show-o)（Show-o 1，ICLR 2025），将 Transformer 前向、T2I/MMU 采样及 MagViT 视觉编解码迁移到 Jittor，并验证 512×512 原生推理流程。项目只覆盖 Show-o 1，不包含 Show-o 2。
 
 项目将官方 PyTorch 实现作为可核验参考：固定官方代码提交、配置、分词器和预训练权重，先建立 PyTorch 基线，再用相同权重验证 Jittor 实现。原生推理入口已在 1 个 512px T2I 和 1 个 dog MMU 样例上通过功能检查；模型前向、采样及视觉编解码使用 Jittor，预处理使用 NumPy/Pillow/tokenizers，PyTorch 在独立进程中准备参考输入和复核结果。原 12 样例评估使用的是 Jittor Transformer 与 PyTorch 采样器/MagViT 的桥接流程，两组证据分别报告。
